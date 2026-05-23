@@ -9,14 +9,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Outfit:wght@300;400;500;700&display=swap" rel="stylesheet">
 <style>
 :root {
-  /* Extracted strictly from the Amalfi Poster */
-  --sand:       #EAE2CA; /* Background buildings / paper */
-  --teal:       #1D6486; /* Deep Mediterranean / Elbe water */
-  --sky:        #83B6C2; /* Sky blue */
-  --terra:      #D86B43; /* Terracotta roofs / Bricks */
-  --ochre:      #E0B354; /* Warm yellow accents */
-  --navy:       #1A2C38; /* Shadows / Dark text */
-  --forest:     #3E5C3D; /* Foliage */
+  --sand:       #EAE2CA; 
+  --teal:       #1D6486; 
+  --sky:        #83B6C2; 
+  --terra:      #D86B43; 
+  --ochre:      #E0B354; 
+  --navy:       #1A2C38; 
+  --forest:     #3E5C3D; 
 }
 
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -30,7 +29,6 @@ body {
   -webkit-font-smoothing: antialiased; 
 }
 
-/* Vintage Paper Grain Overlay */
 body::after {
   content:''; position:fixed; inset:0; z-index:9000; pointer-events:none;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
@@ -46,16 +44,14 @@ body::after {
 
 /* ── NAV ── */
 nav { position: sticky; top: 0; z-index: 500; height: 64px; background: rgba(234, 226, 202, 0.95); backdrop-filter: blur(10px); display: flex; align-items: center; justify-content: space-between; padding: 0 5%; border-bottom: 2px solid var(--navy); }
-.nbrand { font-family: 'Montserrat', sans-serif; font-size: 1.5rem; font-weight: 900; color: var(--teal); text-decoration: none; letter-spacing: .08em; }
+.nbrand { font-family: 'Montserrat', sans-serif; font-size: clamp(1.2rem, 3vw, 1.5rem); font-weight: 900; color: var(--teal); text-decoration: none; letter-spacing: .08em; }
 .nlinks { display: flex; list-style: none; }
 .nlinks a { font-family: 'Montserrat', sans-serif; font-size: .65rem; letter-spacing: .15em; text-transform: uppercase; font-weight: 700; color: var(--navy); opacity: .6; text-decoration: none; padding: 0 16px; transition: all .2s; }
 .nlinks a:hover { opacity: 1; color: var(--terra); }
-.ncta { background: var(--terra); color: var(--sand); font-family: 'Montserrat', sans-serif; font-size: .6rem; letter-spacing: .15em; text-transform: uppercase; font-weight: 900; padding: 12px 24px; text-decoration: none; transition: background .2s; border: 2px solid var(--navy); box-shadow: 4px 4px 0 var(--navy); }
+.ncta { background: var(--terra); color: var(--sand); font-family: 'Montserrat', sans-serif; font-size: clamp(.55rem, 1.5vw, .6rem); letter-spacing: .15em; text-transform: uppercase; font-weight: 900; padding: 10px 20px; text-decoration: none; transition: background .2s; border: 2px solid var(--navy); box-shadow: 4px 4px 0 var(--navy); white-space: nowrap; }
 .ncta:hover { background: var(--ochre); color: var(--navy); transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--navy); }
 
-/* ══════════════════════════════
-   SECTION 1 — HERO (VINTAGE POSTER STYLE)
-══════════════════════════════ */
+/* ── HERO ── */
 .hero {
   position: relative;
   min-height: 100vh;
@@ -67,7 +63,6 @@ nav { position: sticky; top: 0; z-index: 500; height: 64px; background: rgba(234
   border-bottom: 8px solid var(--navy);
 }
 
-/* Layered Vector Landscape: Hamburg meets Amalfi */
 .hero-landscape {
   position: absolute;
   bottom: 0; left: 0; width: 100%; height: 60vh;
@@ -75,7 +70,6 @@ nav { position: sticky; top: 0; z-index: 500; height: 64px; background: rgba(234
   z-index: 1;
 }
 
-/* Vector Shapes simulating poster layers */
 .layer-elphi { position: absolute; bottom: 35%; width: 100%; height: 40%; background: var(--sand); clip-path: polygon(0 100%, 0 40%, 10% 30%, 20% 50%, 30% 20%, 40% 60%, 50% 10%, 60% 70%, 75% 30%, 85% 80%, 100% 20%, 100% 100%); }
 .layer-speicher { position: absolute; bottom: 15%; width: 100%; height: 35%; background: var(--terra); display: flex; justify-content: space-around; padding-top: 2%; }
 .speicher-arch { width: 12%; height: 100%; background: var(--navy); border-radius: 50vw 50vw 0 0; }
@@ -85,69 +79,62 @@ nav { position: sticky; top: 0; z-index: 500; height: 64px; background: rgba(234
   position: relative;
   z-index: 2;
   text-align: center;
-  padding: 10% 5% 0;
+  padding: 15vh 5% 0;
   display: flex;
   flex-direction: column;
   align-items: center;
 }
 
-/* Mimicking the giant "ITALY" typography from the poster */
 h1.bella {
   font-family: 'Montserrat', sans-serif;
   font-weight: 900;
-  font-size: clamp(6rem, 18vw, 20rem);
+  font-size: clamp(4rem, 20vw, 15rem);
   line-height: 0.8;
   letter-spacing: 0.02em;
   color: var(--sand);
-  text-shadow: 6px 6px 0 var(--navy), 12px 12px 0 rgba(26,44,56,0.3);
-  margin-bottom: 0.2em;
+  text-shadow: clamp(3px, 1vw, 6px) clamp(3px, 1vw, 6px) 0 var(--navy), clamp(6px, 2vw, 12px) clamp(6px, 2vw, 12px) 0 rgba(26,44,56,0.3);
+  margin-bottom: 0.3em;
 }
 
 .hero-sub {
   font-family: 'Montserrat', sans-serif;
   font-weight: 700;
-  font-size: clamp(1rem, 2.5vw, 1.8rem);
-  letter-spacing: .4em;
+  font-size: clamp(.8rem, 2.5vw, 1.8rem);
+  letter-spacing: clamp(.15em, 1vw, .4em);
   text-transform: uppercase;
   color: var(--navy);
   background: var(--ochre);
   padding: 8px 24px;
   border: 3px solid var(--navy);
   display: inline-block;
+  white-space: nowrap;
 }
 
-/* ══════════════════════════════
-   SECTION 2 — THE SOUND (TEAL)
-══════════════════════════════ */
-.s-sound { background: var(--teal); color: var(--sand); padding: 100px 6%; border-bottom: 4px solid var(--sand); }
-.sound-in { max-width: 1060px; margin: 0 auto; }
-
+/* ── LAYOUT & TYPOGRAPHY GLOBALS ── */
+.section-pad { padding: 100px 6%; }
 .section-label { font-family: 'Montserrat', sans-serif; font-size: .7rem; letter-spacing: .25em; text-transform: uppercase; font-weight: 700; color: var(--ochre); display: block; margin-bottom: 1.5rem; }
+.h2-fluid { font-family: 'Montserrat', sans-serif; font-size: clamp(2.5rem, 7vw, 6rem); font-weight: 900; line-height: 0.9; text-transform: uppercase; margin-bottom: 2rem; }
 
-.sound-h2 { font-family: 'Montserrat', sans-serif; font-size: clamp(3rem, 7vw, 6rem); font-weight: 900; line-height: 0.9; color: var(--sand); text-transform: uppercase; margin-bottom: 2rem; }
+/* ── THE SOUND ── */
+.s-sound { background: var(--teal); color: var(--sand); border-bottom: 4px solid var(--sand); }
+.sound-in { max-width: 1060px; margin: 0 auto; }
+.sound-h2 { color: var(--sand); }
 .sound-h2 em { font-style: normal; color: var(--terra); }
-
 .sound-pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 60px; }
 .sp { border-top: 4px solid var(--ochre); padding-top: 20px; }
 .sp-ttl { font-family: 'Montserrat', sans-serif; font-size: 1.2rem; font-weight: 900; color: var(--sand); text-transform: uppercase; margin-bottom: 12px; }
 .sp-body { font-size: 1.05rem; line-height: 1.7; color: rgba(234, 226, 202, 0.8); }
 
-/* ══════════════════════════════
-   SECTION 3 — ARTISTS (SAND & ARCHES)
-══════════════════════════════ */
-.s-artists { background: var(--sand); color: var(--navy); padding: 100px 6%; border-bottom: 4px solid var(--navy); }
+/* ── THE ARTISTS ── */
+.s-artists { background: var(--sand); color: var(--navy); border-bottom: 4px solid var(--navy); }
 .artists-in { max-width: 1060px; margin: 0 auto; }
-
-.artists-h2 { font-family: 'Montserrat', sans-serif; font-size: clamp(3rem, 7vw, 5rem); font-weight: 900; line-height: 0.9; color: var(--navy); text-transform: uppercase; margin-bottom: 60px; }
-
+.artists-h2 { color: var(--navy); margin-bottom: 60px; }
 .acards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
 .acard { background: var(--sand); }
-
-/* The core design element: Amalfi Arches */
 .acard-img {
   position: relative;
   aspect-ratio: 2/3;
-  border-radius: 150px 150px 0 0; /* Huge arch */
+  border-radius: 150px 150px 0 0; 
   border: 4px solid var(--navy);
   overflow: hidden;
   background: var(--sky);
@@ -155,71 +142,71 @@ h1.bella {
 }
 .acard-img img { width: 100%; height: 100%; object-fit: cover; filter: sepia(30%) contrast(1.1); transition: transform 0.5s; }
 .acard:hover .acard-img img { transform: scale(1.05); }
-
 .acard-badge { position: absolute; top: 16px; left: 50%; transform: translateX(-50%); font-family: 'Montserrat', sans-serif; font-size: .5rem; letter-spacing: .15em; text-transform: uppercase; font-weight: 900; color: var(--navy); background: var(--ochre); padding: 6px 12px; border: 2px solid var(--navy); white-space: nowrap; }
-
 .acard-body { text-align: center; }
-.acard-name { font-family: 'Montserrat', sans-serif; font-size: 1.8rem; font-weight: 900; color: var(--navy); margin-bottom: 8px; text-transform: uppercase; }
+.acard-name { font-family: 'Montserrat', sans-serif; font-size: clamp(1.4rem, 4vw, 1.8rem); font-weight: 900; color: var(--navy); margin-bottom: 8px; text-transform: uppercase; }
 .acard-tag { font-family: 'Montserrat', sans-serif; font-size: .6rem; letter-spacing: .15em; text-transform: uppercase; color: var(--terra); font-weight: 700; display: block; margin-bottom: 12px; }
 .acard-desc { font-size: 1rem; line-height: 1.6; color: var(--navy); }
 
-/* ══════════════════════════════
-   SECTION 4 — ROOTS / MAP (TERRACOTTA)
-══════════════════════════════ */
-.s-roots { background: var(--terra); color: var(--sand); padding: 100px 6%; border-bottom: 4px solid var(--navy); position: relative; overflow: hidden; }
+/* ── ROOTS ── */
+.s-roots { background: var(--terra); color: var(--sand); border-bottom: 4px solid var(--navy); position: relative; overflow: hidden; }
 .roots-in { max-width: 1060px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
-
-.roots-h2 { font-family: 'Montserrat', sans-serif; font-size: clamp(3rem, 6vw, 5rem); font-weight: 900; line-height: 0.9; color: var(--sand); text-transform: uppercase; margin-bottom: 20px; }
+.roots-h2 { color: var(--sand); }
 .roots-body { font-size: 1.2rem; line-height: 1.6; }
-
-/* Geometric Map style */
 .vintage-map { position: relative; width: 100%; aspect-ratio: 1; background: var(--sand); border: 6px solid var(--navy); border-radius: 50%; display: flex; justify-content: center; align-items: center; overflow: hidden; }
 .vintage-map::before { content: ''; position: absolute; inset: 10px; border: 2px dashed var(--terra); border-radius: 50%; }
-
-/* Abstract Italy to Hamburg path */
 .map-path { position: absolute; width: 60%; height: 80%; }
-.pin { position: absolute; background: var(--navy); color: var(--sand); font-family: 'Montserrat', sans-serif; font-size: .7rem; font-weight: 900; padding: 4px 10px; border: 2px solid var(--ochre); }
+.pin { position: absolute; background: var(--navy); color: var(--sand); font-family: 'Montserrat', sans-serif; font-size: clamp(.5rem, 2vw, .7rem); font-weight: 900; padding: 4px 10px; border: 2px solid var(--ochre); }
 .pin-hamburg { top: 15%; left: 40%; background: var(--teal); }
 .pin-italy { bottom: 25%; left: 55%; background: var(--terra); }
 
-/* ══════════════════════════════
-   SECTION 5 — EVENTS / GALLERY (OCHRE)
-══════════════════════════════ */
-.s-events { background: var(--ochre); color: var(--navy); padding: 100px 6%; }
+/* ── EVENTS ── */
+.s-events { background: var(--ochre); color: var(--navy); }
 .ev-in { max-width: 1060px; margin: 0 auto; }
+.ev-card { background: var(--sand); border: 8px solid var(--navy); padding: clamp(30px, 5vw, 50px); text-align: center; margin-bottom: 60px; box-shadow: 8px 8px 0 var(--teal); }
+.ev-sup { font-family: 'Montserrat', sans-serif; font-size: clamp(.6rem, 2vw, .8rem); letter-spacing: .2em; text-transform: uppercase; font-weight: 900; color: var(--terra); margin-bottom: 20px; display: block; }
+.ev-date { font-family: 'Montserrat', sans-serif; font-size: clamp(3.5rem, 10vw, 5rem); font-weight: 900; line-height: 1; color: var(--navy); margin-bottom: 10px; }
+.ev-name { font-family: 'Montserrat', sans-serif; font-size: clamp(1.8rem, 6vw, 2.5rem); font-weight: 700; color: var(--teal); text-transform: uppercase; margin-bottom: 10px; }
+.ev-venue { font-family:'Montserrat', sans-serif; font-weight:700; text-transform:uppercase; letter-spacing:.1em; font-size: clamp(.7rem, 2vw, 1rem); color:var(--navy); }
 
-/* Poster-style Event Card */
-.ev-card { background: var(--sand); border: 8px solid var(--navy); padding: 50px; text-align: center; margin-bottom: 60px; box-shadow: 12px 12px 0 var(--teal); }
-.ev-sup { font-family: 'Montserrat', sans-serif; font-size: .8rem; letter-spacing: .2em; text-transform: uppercase; font-weight: 900; color: var(--terra); margin-bottom: 20px; display: block; }
-.ev-date { font-family: 'Montserrat', sans-serif; font-size: 5rem; font-weight: 900; line-height: 1; color: var(--navy); margin-bottom: 10px; }
-.ev-name { font-family: 'Montserrat', sans-serif; font-size: 2.5rem; font-weight: 700; color: var(--teal); text-transform: uppercase; margin-bottom: 10px; }
-
-/* Gallery in Viaduct Arches */
+/* Gallery */
 .gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; }
 .gi { aspect-ratio: 1; overflow: hidden; border-radius: 100px 100px 0 0; border: 3px solid var(--navy); background: var(--terra); }
 .gi img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(20%) sepia(20%); transition: filter .3s; }
 .gi:hover img { filter: none; }
 
-/* ══════════════════════════════
-   FOOTER (NAVY)
-══════════════════════════════ */
+/* ── FOOTER ── */
 footer { background: var(--navy); color: var(--sand); padding: 80px 6% 40px; border-top: 8px solid var(--ochre); }
 .ft-in { max-width: 1060px; margin: 0 auto; text-align: center; }
-.ft-hl { font-family: 'Montserrat', sans-serif; font-size: 4rem; font-weight: 900; text-transform: uppercase; color: var(--sand); margin-bottom: 40px; }
+.ft-hl { font-family: 'Montserrat', sans-serif; font-size: clamp(2.5rem, 8vw, 4rem); font-weight: 900; text-transform: uppercase; color: var(--sand); margin-bottom: 40px; }
 .ft-hl em { color: var(--terra); font-style: normal; }
 .ft-links { display: flex; justify-content: center; gap: 30px; margin-bottom: 40px; }
 .ft-links a { font-family: 'Montserrat', sans-serif; color: var(--ochre); text-decoration: none; font-weight: 700; text-transform: uppercase; font-size: .8rem; letter-spacing: .1em; border-bottom: 2px solid transparent; }
 .ft-links a:hover { border-bottom-color: var(--terra); color: var(--terra); }
 .ft-copy { font-family: 'Montserrat', sans-serif; font-size: .6rem; letter-spacing: .2em; text-transform: uppercase; color: rgba(234, 226, 202, 0.4); }
 
-/* ── RESPONSIVE ── */
+/* ── MOBILE OVERRIDES ── */
 @media(max-width: 900px) {
-  .hero-landscape { height: 40vh; }
-  h1.bella { font-size: 25vw; }
+  /* Reduce global section padding so it breathes on mobile */
+  .section-pad, .s-sound, .s-artists, .s-roots, .s-events { padding: 60px 5%; }
+  
+  /* Hero adjustments */
+  .hero-landscape { height: 45vh; }
+  .layer-speicher { padding-top: 5%; }
+  
+  /* Grid collapsing */
   .sound-pillars, .acards, .roots-in { grid-template-columns: 1fr; gap: 40px; }
-  .gallery { grid-template-columns: repeat(2, 1fr); }
-  .acard-img { aspect-ratio: 1; border-radius: 200px 200px 0 0; }
+  
+  /* Reduce card heights */
+  .acard-img { border-radius: 200px 200px 0 0; }
+  
+  /* Adjust gallery columns */
+  .gallery { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  
+  /* Footer adjustments */
   .ft-links { flex-direction: column; gap: 15px; }
+  
+  /* Hide middle nav links */
   .nlinks { display: none; }
 }
 </style>
@@ -246,7 +233,7 @@ footer { background: var(--navy); color: var(--sand); padding: 80px 6% 40px; bor
 <header class="hero">
   <div class="hero-content">
     <h1 class="bella">BELLA</h1>
-    <span class="hero-sub">The Classic Italian Afternoon</span>
+    <span class="hero-sub">Hamburg x Italy</span>
   </div>
   
   <div class="hero-landscape">
@@ -263,10 +250,10 @@ footer { background: var(--navy); color: var(--sand); padding: 80px 6% 40px; bor
   </div>
 </header>
 
-<section id="sound" class="s-sound">
+<section id="sound" class="s-sound section-pad">
   <div class="sound-in">
     <span class="section-label">01 — The Vibe</span>
-    <h2 class="sound-h2">Start gentle.<br><em>End loud.</em></h2>
+    <h2 class="h2-fluid sound-h2">Start gentle.<br><em>End loud.</em></h2>
     <div class="sound-pillars">
       <div class="sp">
         <div class="sp-ttl">The Records</div>
@@ -284,10 +271,10 @@ footer { background: var(--navy); color: var(--sand); padding: 80px 6% 40px; bor
   </div>
 </section>
 
-<section id="artists" class="s-artists">
+<section id="artists" class="s-artists section-pad">
   <div class="artists-in">
     <span class="section-label">02 — The Artists</span>
-    <h2 class="artists-h2">Three Courses</h2>
+    <h2 class="h2-fluid artists-h2">Three Courses</h2>
     <div class="acards">
       <div class="acard">
         <div class="acard-img">
@@ -326,11 +313,11 @@ footer { background: var(--navy); color: var(--sand); padding: 80px 6% 40px; bor
   </div>
 </section>
 
-<section id="roots" class="s-roots">
+<section id="roots" class="s-roots section-pad">
   <div class="roots-in">
     <div>
       <span class="section-label" style="color:var(--navy);">03 — Origins</span>
-      <h2 class="roots-h2">Mediterranean Soul,<br>Hanseatic City</h2>
+      <h2 class="h2-fluid roots-h2">Mediterranean Soul,<br>Hanseatic City</h2>
       <p class="roots-body">Four cities. One shared soul. We carry the warmth of Italy into the most unexpected corners of Northern Europe.</p>
     </div>
     <div class="vintage-map">
@@ -343,13 +330,13 @@ footer { background: var(--navy); color: var(--sand); padding: 80px 6% 40px; bor
   </div>
 </section>
 
-<section id="events" class="s-events">
+<section id="events" class="s-events section-pad">
   <div class="ev-in">
     <div class="ev-card">
       <span class="ev-sup">Next Evening</span>
       <div class="ev-date">12 JUN</div>
       <div class="ev-name">Notte Italiana</div>
-      <p style="font-family:'Montserrat', sans-serif; font-weight:700; text-transform:uppercase; letter-spacing:.1em; color:var(--navy);">Viani Eimsbüttel · Hamburg</p>
+      <p class="ev-venue">Viani Eimsbüttel · Hamburg</p>
     </div>
     
     <span class="section-label" style="color:var(--navy);">Memories</span>
